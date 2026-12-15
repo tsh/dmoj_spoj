@@ -5,34 +5,38 @@
 #include <algorithm>
 
 using namespace std;
-
-# define N 10000 
+#define N 10000
 unsigned g[N];
 
-int sum_of_digit(int n){
-    if (n<10){
-        return n;
-    } 
-    return n%10 + sum_of_digit(n/10);
+int sum_of_digits(int num){
+    if (num < 10)
+        return num;
+    return num %10 + sum_of_digits(num/10);
 }
 
-void gen_seq(int n){
-    while (n < N) {
-        int next = n + sum_of_digit(n);
-        if (next >=N || g[next]) break;
-        g[next] = n;
-        n = next;
+
+void gen(int num){
+    while (num < N){
+        int next = num + sum_of_digits(num);
+        if (next >= N)
+            break;
+        g[next] = num;
+        num = next;
     }
 }
 
-int main(void){
+
+int main(){
     unsigned i;
-    for (i=1; i<N; i++){
-        gen_seq(i);
-    }
-    for (i=1; i<N; i++){
-        if (g[i] == 0){
-            cout<<i <<"\n";
-        }
-    }
+    for (i=1; i<N; i++)
+        g[i] = i;
+    
+    for (i=1; i<N; i++)
+        if (g[i] == i)
+            gen(i);
+
+    for (i=1; i<N; i++)
+        if (g[i] == i)
+            cout << i << "\n";
+    return 0;
 }
